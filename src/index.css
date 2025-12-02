@@ -1,0 +1,196 @@
+:root {
+  /* Color Palette - Dark Theme */
+  --color-bg: #111111;
+  /* Dark Grey/Black */
+  --color-text: #f4f1ea;
+  /* Off-White/Beige */
+  --color-accent: #b8860b;
+  /* Muted Gold/Brown */
+  --color-highlight: #d2b48c;
+  /* Lighter Gold/Tan */
+  --color-border: #333333;
+  /* Dark Grey Border */
+
+  /* Fonts */
+  --font-serif: "Playfair Display", serif;
+  --font-hand: "Dancing Script", cursive;
+  --font-sans: "Lato", sans-serif;
+
+  /* Spacing */
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+}
+
+/* Reset & Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grain Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/grain-texture.png');
+  background-size: 200px 200px;
+  /* Adjust size as needed */
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5%, -10%);
+  }
+
+  20% {
+    transform: translate(-15%, 5%);
+  }
+
+  30% {
+    transform: translate(7%, -25%);
+  }
+
+  40% {
+    transform: translate(-5%, 25%);
+  }
+
+  50% {
+    transform: translate(-15%, 10%);
+  }
+
+  60% {
+    transform: translate(15%, 0%);
+  }
+
+  70% {
+    transform: translate(0%, 15%);
+  }
+
+  80% {
+    transform: translate(3%, 35%);
+  }
+
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 4rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.handwritten {
+  font-family: var(--font-hand);
+  color: var(--color-accent);
+}
+
+/* Layout */
+section {
+  padding: var(--spacing-xl) var(--spacing-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Utility */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border: 1px solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Film Burn Animation Keyframes */
+@keyframes filmBurn {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+
+  10% {
+    opacity: 0.4;
+    filter: brightness(1.5) sepia(1) hue-rotate(-30deg);
+  }
+
+  20% {
+    opacity: 0.1;
+  }
+
+  30% {
+    opacity: 0.5;
+    filter: brightness(1.8) sepia(0.8) hue-rotate(-10deg);
+  }
+
+  40% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
