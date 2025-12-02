@@ -1,71 +1,65 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const Services = () => {
     const services = [
-        { title: 'Portrait Sessions', desc: 'Capturing your essence in a timeless style.', price: 'Starting at $300' },
-        { title: 'Wedding Photography', desc: 'Documenting your love story with cinematic flair.', price: 'Starting at $2500' },
-        { title: 'Editorial & Fashion', desc: 'Stylized shoots for brands and portfolios.', price: 'Custom Quote' },
+        { title: 'Portrait Sessions', desc: 'Intimate and personal portraits that capture your true essence.' },
+        { title: 'Wedding Photography', desc: 'Documenting your special day with a cinematic and timeless approach.' },
+        { title: 'Commercial', desc: 'Elevating brands with vintage-inspired visual storytelling.' },
     ];
 
     return (
-        <section id="services" style={{ padding: 'var(--spacing-xl) 0' }}>
+        <section id="services" style={{ padding: 'var(--spacing-xl) 0', backgroundColor: '#0a0a0a' }}>
             <div className="container">
-                <h2 style={{
-                    textAlign: 'center',
-                    marginBottom: '4rem',
-                    color: 'var(--color-text)'
-                }}>
+                <motion.h2
+                    style={{
+                        textAlign: 'center',
+                        marginBottom: '4rem',
+                        color: 'var(--color-text)',
+                        fontSize: '3rem'
+                    }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                >
                     Services
-                </h2>
+                </motion.h2>
                 <div style={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    gap: '2rem',
-                    flexWrap: 'wrap'
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '2rem'
                 }}>
                     {services.map((service, index) => (
-                        <div key={index} style={{
-                            flex: '1 1 300px',
-                            padding: '3rem 2rem',
-                            border: '1px solid var(--color-border)',
-                            textAlign: 'center',
-                            backgroundColor: 'rgba(255,255,255,0.02)',
-                            transition: 'transform 0.3s ease, border-color 0.3s ease'
-                        }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.transform = 'translateY(-10px)';
-                                e.currentTarget.style.borderColor = 'var(--color-accent)';
+                        <motion.div
+                            key={index}
+                            style={{
+                                padding: '3rem',
+                                border: '1px solid var(--color-border)',
+                                textAlign: 'center',
+                                transition: 'border-color 0.3s ease',
+                                cursor: 'default'
                             }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.borderColor = 'var(--color-border)';
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6, delay: index * 0.2 }}
+                            whileHover={{
+                                scale: 1.05,
+                                borderColor: 'var(--color-accent)',
+                                backgroundColor: 'rgba(184, 134, 11, 0.05)'
                             }}
                         >
                             <h3 style={{
-                                marginBottom: '1.5rem',
-                                fontFamily: 'var(--font-serif)',
-                                fontSize: '1.8rem',
-                                color: 'var(--color-text)'
+                                fontSize: '1.5rem',
+                                marginBottom: '1rem',
+                                color: 'var(--color-text)',
+                                fontFamily: 'var(--font-serif)'
                             }}>
                                 {service.title}
                             </h3>
-                            <p style={{
-                                marginBottom: '2rem',
-                                color: '#ccc',
-                                lineHeight: '1.8'
-                            }}>
-                                {service.desc}
-                            </p>
-                            <p style={{
-                                fontWeight: 'bold',
-                                fontFamily: 'var(--font-sans)',
-                                color: 'var(--color-accent)',
-                                fontSize: '1.2rem',
-                                letterSpacing: '0.1em'
-                            }}>
-                                {service.price}
-                            </p>
-                        </div>
+                            <p style={{ color: '#ccc', lineHeight: '1.6' }}>{service.desc}</p>
+                        </motion.div>
                     ))}
                 </div>
             </div>
